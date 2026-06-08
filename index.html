@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Financial Recovery Plan — May 2026</title>
+<title>Financial Recovery Plan — 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,7 +30,7 @@
     font-size: 13px;
     line-height: 1.6;
     padding: 2rem 1.5rem 4rem;
-    max-width: 780px;
+    max-width: 820px;
     margin: 0 auto;
   }
 
@@ -39,385 +39,191 @@
     padding-bottom: 1rem;
     margin-bottom: 2rem;
   }
-
-  .masthead-label {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.25rem;
-  }
-
-  .masthead-title {
-    font-family: 'Fraunces', serif;
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1.1;
-  }
-
-  .masthead-title em {
-    font-style: italic;
-    font-weight: 300;
-    color: var(--green);
-  }
-
-  .masthead-sub {
-    margin-top: 0.5rem;
-    color: var(--muted);
-    font-size: 11px;
-  }
+  .masthead-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+  .masthead-title { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 600; line-height: 1.1; }
+  .masthead-title em { font-style: italic; font-weight: 300; color: var(--green); }
+  .masthead-sub { margin-top: 0.5rem; color: var(--muted); font-size: 11px; }
 
   .verdict-bar {
-    background: var(--black);
-    color: var(--off-white);
-    padding: 1rem 1.25rem;
-    border-radius: 4px;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
+    background: var(--black); color: var(--off-white);
+    padding: 1rem 1.25rem; border-radius: 4px; margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
   }
-
-  .verdict-label {
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.6;
-    flex-shrink: 0;
-  }
-
-  .verdict-text {
-    font-family: 'Fraunces', serif;
-    font-size: 15px;
-    font-weight: 300;
-    font-style: italic;
-  }
+  .verdict-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; flex-shrink: 0; }
+  .verdict-text { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 300; font-style: italic; }
 
   h2 {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.4rem;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.75rem; padding-bottom: 0.4rem;
     border-bottom: 0.5px solid var(--border);
   }
-
   .section { margin-bottom: 2rem; }
 
-  /* Income vs Expense summary */
-  .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 8px;
-    margin-bottom: 2rem;
+  /* Month tabs */
+  .month-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem;
   }
-
-  .metric {
-    background: var(--card-bg);
+  .tab-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.06em;
+    padding: 5px 12px; border-radius: 3px;
     border: 0.5px solid var(--border);
-    border-radius: 4px;
-    padding: 0.875rem 1rem;
+    background: var(--card-bg); color: var(--muted);
+    cursor: pointer; transition: all 0.15s; position: relative;
   }
-
-  .metric-label {
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
+  .tab-btn:hover { border-color: var(--black); color: var(--black); }
+  .tab-btn.active { background: var(--black); color: var(--off-white); border-color: var(--black); }
+  .tab-btn.deficit { border-color: #e0a060; color: var(--amber); }
+  .tab-btn.deficit.active { background: var(--amber); color: white; border-color: var(--amber); }
+  .tab-btn .dot {
+    display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+    margin-left: 4px; vertical-align: middle; margin-top: -2px;
   }
+  .dot-ok { background: var(--green); }
+  .dot-warn { background: var(--amber); }
+  .dot-partial { background: #aaa; }
 
-  .metric-val {
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--black);
-    line-height: 1;
+  .month-panel { display: none; }
+  .month-panel.active { display: block; }
+
+  /* Summary metrics */
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px; margin-bottom: 1.5rem;
   }
-
+  .metric { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 4px; padding: 0.875rem 1rem; }
+  .metric-label { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .metric-val { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--black); line-height: 1; }
   .metric-val.danger { color: var(--red); }
   .metric-val.warn { color: var(--amber); }
   .metric-val.ok { color: var(--green); }
-
-  .metric-note {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
+  .metric-note { font-size: 10px; color: var(--muted); margin-top: 4px; }
 
   /* Budget table */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-
-  thead th {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 6px 8px;
-    text-align: left;
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  thead th:last-child, thead th:nth-child(3) { text-align: right; }
-
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead th { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; text-align: left; border-bottom: 0.5px solid var(--border); }
+  thead th.right { text-align: right; }
   tbody tr { border-bottom: 0.5px solid var(--border); }
   tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 7px 8px; color: var(--black); vertical-align: middle; }
+  tbody td.right { text-align: right; }
 
-  tbody td {
-    padding: 7px 8px;
-    color: var(--black);
-    vertical-align: top;
-  }
-
-  tbody td:last-child, tbody td:nth-child(3) { text-align: right; }
-
-  .cat-pill {
-    display: inline-block;
-    padding: 1px 6px;
-    border-radius: 2px;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-  }
-
+  .cat-pill { display: inline-block; padding: 1px 6px; border-radius: 2px; font-size: 10px; font-weight: 500; letter-spacing: 0.04em; }
   .pill-essential { background: #e8f0fe; color: #1a3a6e; }
   .pill-debt { background: var(--red-light); color: var(--red); }
   .pill-savings { background: var(--green-light); color: var(--green); }
   .pill-discretionary { background: var(--amber-light); color: var(--amber); }
 
-  .flag {
-    font-size: 10px;
-    color: var(--amber);
-    margin-top: 2px;
-  }
-
+  .flag { font-size: 10px; color: var(--amber); margin-top: 2px; }
   .flag.danger { color: var(--red); }
   .flag.ok { color: var(--green); }
 
-  /* Action plan */
-  .action-list { list-style: none; }
-
-  .action-item {
-    display: flex;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-bottom: 0.5px solid var(--border);
-    align-items: flex-start;
+  /* Checkbox */
+  .cb-wrap { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; }
+  .cb-wrap input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none;
+    width: 16px; height: 16px; border: 1.5px solid var(--border);
+    border-radius: 3px; background: var(--card-bg);
+    cursor: pointer; position: relative; flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .cb-wrap input[type="checkbox"]:checked { background: var(--green); border-color: var(--green); }
+  .cb-wrap input[type="checkbox"]:checked::after {
+    content: ''; position: absolute; left: 3px; top: 0px;
+    width: 5px; height: 9px; border: 2px solid white;
+    border-top: none; border-left: none; transform: rotate(45deg);
   }
 
-  .action-item:last-child { border-bottom: none; }
+  tbody tr.paid td { opacity: 0.4; }
+  tbody tr.paid td:nth-child(2) { text-decoration: line-through; text-decoration-color: var(--green); }
 
-  .action-num {
-    font-family: 'Fraunces', serif;
-    font-size: 28px;
-    font-weight: 300;
-    color: var(--border);
-    line-height: 1;
-    min-width: 32px;
+  /* Grocery input */
+  .groc-input {
+    width: 70px; font-family: 'DM Mono', monospace; font-size: 12px;
+    border: 0.5px solid var(--border); border-radius: 3px;
+    padding: 2px 5px; background: var(--card-bg); color: var(--black);
+    text-align: right;
   }
 
-  .action-priority {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
+  /* Progress */
+  .progress-summary { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .progress-label { font-size: 11px; color: var(--muted); flex: 1; }
+  .progress-count { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; color: var(--green); }
+  .progress-bar-wrap { height: 6px; background: var(--cream); border-radius: 4px; overflow: hidden; margin-bottom: 1.5rem; }
+  .progress-bar-fill { height: 100%; background: var(--green); border-radius: 4px; transition: width 0.4s ease; }
+
+  .reset-btn {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); background: none;
+    border: 0.5px solid var(--border); border-radius: 3px; padding: 4px 10px;
+    cursor: pointer; transition: border-color 0.15s, color 0.15s;
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* Deficit notice */
+  .deficit-notice {
+    background: var(--amber-light); border: 0.5px solid #e0a060;
+    border-radius: 4px; padding: 0.875rem 1rem; margin-bottom: 1.5rem;
+    font-size: 12px; color: var(--amber);
+  }
+  .deficit-notice strong { font-weight: 500; }
+
+  .surplus-notice {
+    background: var(--green-light); border: 0.5px solid #74c69d;
+    border-radius: 4px; padding: 0.875rem 1rem; margin-bottom: 1.5rem;
+    font-size: 12px; color: var(--green);
   }
 
-  .priority-now { color: var(--red); }
-  .priority-soon { color: var(--amber); }
-  .priority-later { color: var(--green); }
-
-  .action-title {
-    font-family: 'Fraunces', serif;
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  .action-desc {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-  }
-
-  .action-impact {
-    margin-top: 6px;
-    font-size: 11px;
-    background: var(--cream);
-    border-left: 2px solid var(--black);
-    padding: 4px 8px;
-    color: var(--black);
-  }
-
-  /* FNB paydown tracker */
-  .paydown-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 6px;
-    margin-top: 0.75rem;
-  }
-
-  .paydown-month {
-    background: var(--card-bg);
-    border: 0.5px solid var(--border);
-    border-radius: 4px;
-    padding: 0.6rem 0.75rem;
-  }
-
+  /* FNB Paydown */
+  .paydown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 6px; margin-top: 0.75rem; }
+  .paydown-month { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 4px; padding: 0.6rem 0.75rem; }
+  .paydown-month.current { border-color: var(--black); }
+  .paydown-month.target { border-color: var(--green); }
   .pm-label { font-size: 10px; color: var(--muted); }
   .pm-val { font-size: 13px; font-weight: 500; margin-top: 2px; }
   .pm-extra { font-size: 10px; color: var(--green); margin-top: 1px; }
+  .bar-wrap { height: 4px; background: var(--cream); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; background: var(--green); }
 
-  .bar-wrap {
-    height: 4px;
-    background: var(--cream);
-    border-radius: 2px;
-    margin-top: 6px;
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    background: var(--green);
-    transition: width 0.3s;
-  }
-
-  /* deficit warning */
-  .deficit-notice {
-    background: var(--amber-light);
-    border: 0.5px solid #e0a060;
-    border-radius: 4px;
-    padding: 0.875rem 1rem;
-    margin-bottom: 2rem;
-    font-size: 12px;
-    color: var(--amber);
-  }
-
-  .deficit-notice strong { font-weight: 500; color: var(--amber); }
-
-  .footer {
-    margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: 0.5px solid var(--border);
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-
-  /* Checkbox styles */
-  .cb-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    flex-shrink: 0;
-    padding-top: 1px;
-  }
-
-  .cb-wrap input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 16px;
-    height: 16px;
-    border: 1.5px solid var(--border);
-    border-radius: 3px;
-    background: var(--card-bg);
-    cursor: pointer;
-    position: relative;
-    flex-shrink: 0;
-    transition: background 0.15s, border-color 0.15s;
-  }
-
-  .cb-wrap input[type="checkbox"]:checked {
-    background: var(--green);
-    border-color: var(--green);
-  }
-
-  .cb-wrap input[type="checkbox"]:checked::after {
-    content: '';
-    position: absolute;
-    left: 3px;
-    top: 0px;
-    width: 5px;
-    height: 9px;
-    border: 2px solid white;
-    border-top: none;
-    border-left: none;
-    transform: rotate(45deg);
-  }
-
-  /* Paid row state */
-  tbody tr.paid td { opacity: 0.45; }
-  tbody tr.paid td:first-child { text-decoration: line-through; text-decoration-color: var(--green); }
-
-  /* Action item done state */
-  .action-item.done { opacity: 0.45; }
+  /* Action plan */
+  .action-list { list-style: none; }
+  .action-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 0.5px solid var(--border); align-items: flex-start; }
+  .action-item:last-child { border-bottom: none; }
+  .action-num { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--border); line-height: 1; min-width: 32px; }
+  .action-priority { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+  .priority-now { color: var(--red); }
+  .priority-soon { color: var(--amber); }
+  .priority-later { color: var(--green); }
+  .action-title { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .action-desc { color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .action-impact { margin-top: 6px; font-size: 11px; background: var(--cream); border-left: 2px solid var(--black); padding: 4px 8px; }
+  .action-item.done { opacity: 0.4; }
   .action-item.done .action-title { text-decoration: line-through; }
   .action-item.done .action-num { color: var(--green); }
 
-  /* Progress bar */
-  .progress-bar-wrap {
-    background: var(--cream);
-    border-radius: 4px;
-    height: 6px;
-    margin-top: 8px;
-    overflow: hidden;
+  /* Year overview */
+  .year-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .year-card {
+    background: var(--card-bg); border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 0.75rem 1rem; cursor: pointer;
+    transition: border-color 0.15s;
   }
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--green);
-    border-radius: 4px;
-    transition: width 0.4s ease;
-  }
+  .year-card:hover { border-color: var(--black); }
+  .year-card.deficit-card { border-color: #e0a060; }
+  .year-card.surplus-card { border-color: #74c69d; }
+  .yc-month { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .yc-income { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600; margin: 2px 0; }
+  .yc-surplus { font-size: 11px; }
+  .yc-surplus.pos { color: var(--green); }
+  .yc-surplus.neg { color: var(--red); }
 
-  .progress-summary {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-  }
-
-  .progress-label {
-    font-size: 11px;
-    color: var(--muted);
-    flex: 1;
-  }
-
-  .progress-count {
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--green);
-  }
-
-  .reset-btn {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    background: none;
-    border: 0.5px solid var(--border);
-    border-radius: 3px;
-    padding: 4px 10px;
-    cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
-  }
-
-  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+  .footer { margin-top: 3rem; padding-top: 1rem; border-top: 0.5px solid var(--border); font-size: 10px; color: var(--muted); letter-spacing: 0.05em; }
 
   @media print {
-    body { background: white; padding: 1rem; }
-    .verdict-bar { background: #333; }
-    .reset-btn { display: none; }
+    body { background: white; }
+    .month-tabs, .reset-btn { display: none; }
+    .month-panel { display: block !important; page-break-before: always; }
+    .month-panel:first-of-type { page-break-before: avoid; }
   }
 </style>
 </head>
@@ -426,446 +232,607 @@
 <div class="masthead">
   <div class="masthead-label">Experian Credit Recovery · Personal Finance Plan</div>
   <div class="masthead-title">The Road to <em>Financial Freedom</em></div>
-  <div class="masthead-sub">Prepared: 14 May 2026 &nbsp;·&nbsp; Based on May 2026 budget &nbsp;·&nbsp; Nett income: R20,516.00</div>
+  <div class="masthead-sub">May – December 2026 &nbsp;·&nbsp; Based on your WOOD SA budget &nbsp;·&nbsp; FNB target: R3,000 by December</div>
 </div>
 
 <div class="verdict-bar">
-  <span class="verdict-label">Assessment</span>
-  <span class="verdict-text">Your essentials are manageable — but the FNB card, Vodacom arrear, and debt review flag are actively blocking your financial progress. This plan tackles them in order of urgency.</span>
+  <span class="verdict-label">2026 Plan</span>
+  <span class="verdict-text">You have a R1,882 surplus in May. 4 months dip into the negative — the stash you build in good months is the only thing that keeps you off the FNB card in bad ones.</span>
 </div>
 
-<!-- PROGRESS TRACKER -->
+<!-- YEAR OVERVIEW -->
 <div class="section">
-  <h2>Your progress this month</h2>
-  <div class="progress-summary">
-    <div class="progress-label">Tick each payment and action as you complete it. Progress saves automatically.</div>
-    <div class="progress-count"><span id="done-count">0</span> / <span id="total-count">0</span> done</div>
-    <button class="reset-btn" onclick="resetAll()">Reset all</button>
-  </div>
-  <div class="progress-bar-wrap">
-    <div class="progress-bar-fill" id="prog-bar" style="width: 0%"></div>
-  </div>
+  <h2>Full year at a glance — click a month to view</h2>
+  <div class="year-grid" id="year-grid"></div>
 </div>
 
-<!-- SUMMARY METRICS -->
+<!-- MONTH TABS -->
+<div class="month-tabs" id="month-tabs"></div>
+
+<!-- MONTH PANELS -->
+<div id="month-panels"></div>
+
+<!-- FNB PAYDOWN -->
 <div class="section">
-  <h2>May 2026 — Money snapshot</h2>
-  <div class="summary-grid">
-    <div class="metric">
-      <div class="metric-label">Take-home</div>
-      <div class="metric-val ok">R20,516</div>
-      <div class="metric-note">Nett this month</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Total committed</div>
-      <div class="metric-val warn">R18,634</div>
-      <div class="metric-note">All planned spend</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Remaining</div>
-      <div class="metric-val ok">R1,882</div>
-      <div class="metric-note">Before discretionary extras</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">FNB utilisation</div>
-      <div class="metric-val danger">97%</div>
-      <div class="metric-note">Target: under 30%</div>
-    </div>
-  </div>
-</div>
-
-<!-- BUDGET BREAKDOWN -->
-<div class="section">
-  <h2>Full budget breakdown — May 2026</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Paid</th>
-        <th>Item</th>
-        <th>Type</th>
-        <th style="text-align:right">Amount</th>
-        <th>Notes</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr data-id="rent">
-        <td class="cb-wrap"><input type="checkbox" data-id="rent" onchange="toggle(this)"></td>
-        <td>Rent</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R2,000</td>
-        <td></td>
-      </tr>
-      <tr data-id="electricity">
-        <td class="cb-wrap"><input type="checkbox" data-id="electricity" onchange="toggle(this)"></td>
-        <td>Electricity</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R600</td>
-        <td></td>
-      </tr>
-      <tr data-id="gmm">
-        <td class="cb-wrap"><input type="checkbox" data-id="gmm" onchange="toggle(this)"></td>
-        <td>GMM (Municipal)</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R2,500</td>
-        <td></td>
-      </tr>
-      <tr data-id="funeral">
-        <td class="cb-wrap"><input type="checkbox" data-id="funeral" onchange="toggle(this)"></td>
-        <td>Funeral cover</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R843</td>
-        <td></td>
-      </tr>
-      <tr data-id="tyre">
-        <td class="cb-wrap"><input type="checkbox" data-id="tyre" onchange="toggle(this)"></td>
-        <td>Tyre &amp; Dent</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R149</td>
-        <td></td>
-      </tr>
-      <tr data-id="groceries">
-        <td class="cb-wrap"><input type="checkbox" data-id="groceries" onchange="toggle(this)"></td>
-        <td>Groceries</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>
-          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
-            <span style="font-size:10px; color:var(--muted); text-decoration:line-through;">R3,845 max</span>
-            <div style="display:flex; align-items:center; gap:4px;">
-              <span style="font-size:12px; color:var(--muted);">R</span>
-              <input type="number" id="grocery-actual" min="0" max="3845" placeholder="actual" onchange="saveGrocery(this.value)" onfocus="this.select()"
-                style="width:72px; font-family:'DM Mono',monospace; font-size:12px; border:0.5px solid var(--border); border-radius:3px; padding:2px 5px; background:var(--card-bg); color:var(--black); text-align:right;">
-            </div>
-            <div id="grocery-diff" style="font-size:10px; color:var(--green);"></div>
-          </div>
-        </td>
-        <td><div class="flag ok">Max budget — enter what you actually spent</div></td>
-      </tr>
-      <tr data-id="work-transport">
-        <td class="cb-wrap"><input type="checkbox" data-id="work-transport" onchange="toggle(this)"></td>
-        <td>Work transport (fuel)</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R500</td>
-        <td></td>
-      </tr>
-      <tr data-id="home-transport">
-        <td class="cb-wrap"><input type="checkbox" data-id="home-transport" onchange="toggle(this)"></td>
-        <td>Home transport (round trip)</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R1,000</td>
-        <td></td>
-      </tr>
-      <tr data-id="school">
-        <td class="cb-wrap"><input type="checkbox" data-id="school" onchange="toggle(this)"></td>
-        <td>Ntando school fees</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R1,600</td>
-        <td></td>
-      </tr>
-      <tr data-id="extra-curr">
-        <td class="cb-wrap"><input type="checkbox" data-id="extra-curr" onchange="toggle(this)"></td>
-        <td>Ntando extra-curricular</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R200</td>
-        <td></td>
-      </tr>
-      <tr data-id="aftercare">
-        <td class="cb-wrap"><input type="checkbox" data-id="aftercare" onchange="toggle(this)"></td>
-        <td>Ntando food/aftercare</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R800</td>
-        <td></td>
-      </tr>
-      <tr data-id="vodacom">
-        <td class="cb-wrap"><input type="checkbox" data-id="vodacom" onchange="toggle(this)"></td>
-        <td>Vodacom</td>
-        <td><span class="cat-pill pill-debt">Debt</span></td>
-        <td>R702</td>
-        <td><div class="flag danger">↑ R702 in May to clear arrear — must not miss again</div></td>
-      </tr>
-      <tr data-id="fnb">
-        <td class="cb-wrap"><input type="checkbox" data-id="fnb" onchange="toggle(this)"></td>
-        <td>FNB Credit Card</td>
-        <td><span class="cat-pill pill-debt">Debt</span></td>
-        <td>R543+</td>
-        <td><div class="flag danger">Pay minimum + extra toward balance — see paydown plan</div></td>
-      </tr>
-      <tr data-id="skhosi">
-        <td class="cb-wrap"><input type="checkbox" data-id="skhosi" onchange="toggle(this)"></td>
-        <td>Skhosi loan repayment</td>
-        <td><span class="cat-pill pill-debt">Debt</span></td>
-        <td>R2,000</td>
-        <td><div class="flag">Get outstanding balance in writing</div></td>
-      </tr>
-      <tr data-id="baby">
-        <td class="cb-wrap"><input type="checkbox" data-id="baby" onchange="toggle(this)"></td>
-        <td>Baby (newborn maintenance)</td>
-        <td><span class="cat-pill pill-essential">Essential</span></td>
-        <td>R1,500</td>
-        <td></td>
-      </tr>
-      <tr data-id="skhaftin">
-        <td class="cb-wrap"><input type="checkbox" data-id="skhaftin" onchange="toggle(this)"></td>
-        <td>Friday Skhaftin (team lunch)</td>
-        <td><span class="cat-pill pill-discretionary">Discretionary</span></td>
-        <td>R300</td>
-        <td><div class="flag">~R75/week × 4 Fridays — keep it capped here</div></td>
-      </tr>
-      <tr data-id="stash">
-        <td class="cb-wrap"><input type="checkbox" data-id="stash" onchange="toggle(this)"></td>
-        <td>New Stash savings</td>
-        <td><span class="cat-pill pill-savings">Savings</span></td>
-        <td>R500</td>
-        <td><div class="flag ok">Treat this as non-negotiable — pay yourself first</div></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<!-- DEFICIT WARNING -->
-<div class="deficit-notice">
-  <strong>Heads up on June, August–October:</strong> Your projections show negative balances in those months (June: -R208, Aug/Sep: -R261, Oct: -R561). The R500 stash you're not currently saving is the buffer that could cover these gaps. Priority: build it now in May so it exists when you need it.
-</div>
-
-<!-- FNB PAYDOWN PLAN -->
-<div class="section">
-  <h2>FNB card paydown plan — target R3,000 by October 2026</h2>
-  <p style="color: var(--muted); font-size: 12px; margin-bottom: 0.75rem;">Current balance: R9,689 &nbsp;·&nbsp; Limit: R10,000 &nbsp;·&nbsp; Target: R3,000 (30%) &nbsp;·&nbsp; Extra needed monthly: ~R1,100 above minimum</p>
+  <h2>FNB card paydown tracker — target R3,000 by December 2026</h2>
+  <p style="color:var(--muted);font-size:12px;margin-bottom:0.75rem;">Start: R9,689 (97%) &nbsp;·&nbsp; Target: R3,000 (30%) &nbsp;·&nbsp; Strategy: minimum + all monthly surplus</p>
   <div class="paydown-grid">
-    <div class="paydown-month">
-      <div class="pm-label">May 2026</div>
+    <div class="paydown-month current">
+      <div class="pm-label">May</div>
       <div class="pm-val">R9,689</div>
-      <div class="pm-extra">Start point</div>
-      <div class="bar-wrap"><div class="bar-fill" style="width: 3%"></div></div>
+      <div class="pm-extra">Start</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:3%"></div></div>
     </div>
     <div class="paydown-month">
-      <div class="pm-label">Jun 2026</div>
-      <div class="pm-val">R8,500</div>
-      <div class="pm-extra">+R1,100 extra</div>
-      <div class="bar-wrap"><div class="bar-fill" style="width: 25%"></div></div>
+      <div class="pm-label">Jun</div>
+      <div class="pm-val">~R8,897</div>
+      <div class="pm-extra">-R792</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:12%"></div></div>
     </div>
     <div class="paydown-month">
-      <div class="pm-label">Jul 2026</div>
-      <div class="pm-val">R7,300</div>
-      <div class="pm-extra">+R1,100 extra</div>
-      <div class="bar-wrap"><div class="bar-fill" style="width: 38%"></div></div>
+      <div class="pm-label">Jul</div>
+      <div class="pm-val">~R7,633</div>
+      <div class="pm-extra">-R1,264</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div>
     </div>
     <div class="paydown-month">
-      <div class="pm-label">Aug 2026</div>
-      <div class="pm-val">R6,100</div>
-      <div class="pm-extra">+R1,100 extra</div>
-      <div class="bar-wrap"><div class="bar-fill" style="width: 52%"></div></div>
+      <div class="pm-label">Aug</div>
+      <div class="pm-val">~R7,370</div>
+      <div class="pm-extra">-R263</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:34%"></div></div>
     </div>
     <div class="paydown-month">
-      <div class="pm-label">Sep 2026</div>
-      <div class="pm-val">R4,900</div>
-      <div class="pm-extra">+R1,100 extra</div>
-      <div class="bar-wrap"><div class="bar-fill" style="width: 65%"></div></div>
+      <div class="pm-label">Sep</div>
+      <div class="pm-val">~R7,107</div>
+      <div class="pm-extra">-R263</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:37%"></div></div>
     </div>
     <div class="paydown-month">
-      <div class="pm-label">Oct 2026</div>
-      <div class="pm-val" style="color: var(--green)">~R3,700</div>
-      <div class="pm-extra">+R1,100 extra</div>
-      <div class="bar-wrap"><div class="bar-fill" style="width: 79%"></div></div>
+      <div class="pm-label">Oct</div>
+      <div class="pm-val">~R6,644</div>
+      <div class="pm-extra">-R463</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:43%"></div></div>
     </div>
-    <div class="paydown-month" style="border-color: var(--green)">
-      <div class="pm-label">Dec 2026</div>
-      <div class="pm-val" style="color: var(--green)">≤R3,000</div>
-      <div class="pm-extra">Target reached ✓</div>
-      <div class="bar-wrap"><div class="bar-fill" style="width: 100%"></div></div>
+    <div class="paydown-month">
+      <div class="pm-label">Nov</div>
+      <div class="pm-val">~R4,505</div>
+      <div class="pm-extra">-R2,139</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:78%"></div></div>
+    </div>
+    <div class="paydown-month target">
+      <div class="pm-label">Dec</div>
+      <div class="pm-val" style="color:var(--green)">~R2,966</div>
+      <div class="pm-extra">Target ✓</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div>
     </div>
   </div>
-  <p style="color: var(--muted); font-size: 11px; margin-top: 0.75rem;">Where does the extra R1,100 come from? In May you have R1,882 remaining. After the R500 stash, that leaves R1,382 — enough to cover the extra payment. In deficit months, the stash buffer covers the gap. Do NOT use the card for new spending during this period.</p>
+  <p style="color:var(--muted);font-size:11px;margin-top:0.75rem;">Deficit months (Jun, Aug, Sep, Oct) reduce extra payments — your May/Jul/Nov surplus months carry the weight. Do NOT use the card for new spending.</p>
 </div>
 
 <!-- ACTION PLAN -->
 <div class="section">
   <h2>Prioritised action plan</h2>
   <ul class="action-list">
-
     <li class="action-item" data-id="act-vodacom">
-      <div class="cb-wrap" style="padding-top:6px"><input type="checkbox" data-id="act-vodacom" onchange="toggle(this)"></div>
+      <div class="cb-wrap"><input type="checkbox" data-id="act-vodacom" onchange="toggleAction(this)"></div>
       <div class="action-num">1</div>
       <div>
         <div class="action-priority priority-now">Do this week</div>
-        <div class="action-title">Pay Vodacom double this month (R702)</div>
-        <div class="action-desc">You have R702 budgeted for May — this clears the current arrear AND covers this month. Set up a debit order immediately so it never misses again. A R351 missed payment is not worth the credit damage it causes.</div>
-        <div class="action-impact">Impact: removes active arrear from your profile within 30 days of payment.</div>
+        <div class="action-title">Pay Vodacom double in May (R702)</div>
+        <div class="action-desc">Clears the current arrear AND covers May. Set up a debit order so it never misses again — from June it goes back to R351.</div>
+        <div class="action-impact">Impact: removes active arrear from your credit profile within 30 days.</div>
       </div>
     </li>
-
     <li class="action-item" data-id="act-counsellor">
-      <div class="cb-wrap" style="padding-top:6px"><input type="checkbox" data-id="act-counsellor" onchange="toggle(this)"></div>
+      <div class="cb-wrap"><input type="checkbox" data-id="act-counsellor" onchange="toggleAction(this)"></div>
       <div class="action-num">2</div>
       <div>
         <div class="action-priority priority-now">Do this month</div>
-        <div class="action-title">Call your debt counsellor — get a clearance update</div>
-        <div class="action-desc">Contact Gabier Kamierah at (021) 761-5437. The Capitec loan is now closed — ask exactly what's left before a clearance certificate can be issued. Get it in writing. This is the single action that unlocks your credit profile for lenders.</div>
-        <div class="action-impact">Impact: debt review flag removal is the biggest score booster available to you.</div>
+        <div class="action-title">Call your debt counsellor for a clearance update</div>
+        <div class="action-desc">Contact Gabier Kamierah at (021) 761-5437. Capitec loan is closed — ask what's left before clearance can be issued. Get it in writing.</div>
+        <div class="action-impact">Impact: removing the debt review flag is the single biggest unlock for your credit profile.</div>
       </div>
     </li>
-
-    <li class="action-item" data-id="act-fnb">
-      <div class="cb-wrap" style="padding-top:6px"><input type="checkbox" data-id="act-fnb" onchange="toggle(this)"></div>
+    <li class="action-item" data-id="act-stash">
+      <div class="cb-wrap"><input type="checkbox" data-id="act-stash" onchange="toggleAction(this)"></div>
       <div class="action-num">3</div>
       <div>
-        <div class="action-priority priority-now">Starting May</div>
-        <div class="action-title">Pay R1,100+ extra on FNB card every month</div>
-        <div class="action-desc">On top of your minimum (R543), put every rand of your monthly surplus toward the FNB balance. Stop using the card for any new spending. The goal is R3,000 or below by December 2026 — that drops your utilisation from 97% to 30%.</div>
-        <div class="action-impact">Impact: utilisation improvement from 97% → 30% is the fastest score-booster after clearing the debt review flag.</div>
+        <div class="action-priority priority-now">Starting May — every month</div>
+        <div class="action-title">Move R500 to a separate stash the day you get paid</div>
+        <div class="action-desc">Pay yourself first before anything else. This R500 becomes your buffer for June, August, September, and October — months where your budget goes negative. Without it you'll reach for the FNB card.</div>
+        <div class="action-impact">Impact: prevents re-maxing the FNB card in deficit months, protecting all your paydown progress.</div>
       </div>
     </li>
-
-    <li class="action-item" data-id="act-stash">
-      <div class="cb-wrap" style="padding-top:6px"><input type="checkbox" data-id="act-stash" onchange="toggle(this)"></div>
+    <li class="action-item" data-id="act-fnb">
+      <div class="cb-wrap"><input type="checkbox" data-id="act-fnb" onchange="toggleAction(this)"></div>
       <div class="action-num">4</div>
       <div>
-        <div class="action-priority priority-soon">This month</div>
-        <div class="action-title">Start the R500 stash — treat it as a bill</div>
-        <div class="action-desc">You have R1,882 surplus in May. Move R500 to a separate account the day you get paid — before anything else. This becomes your buffer for June, August, September, and October when your budget goes negative. Without it, you'll be forced to use the FNB card, undoing all the paydown work.</div>
-        <div class="action-impact">Impact: prevents you from re-maxing the FNB card in deficit months.</div>
+        <div class="action-priority priority-now">Every month — no exceptions</div>
+        <div class="action-title">Pay every surplus rand to FNB after the stash</div>
+        <div class="action-desc">After the R500 stash, whatever is left goes to FNB on top of the minimum. Do not use the card for new spending. The paydown plan above shows what this achieves month by month.</div>
+        <div class="action-impact">Impact: 97% → 30% utilisation by December — the fastest credit score boost after clearing debt review.</div>
       </div>
     </li>
-
     <li class="action-item" data-id="act-skhosi">
-      <div class="cb-wrap" style="padding-top:6px"><input type="checkbox" data-id="act-skhosi" onchange="toggle(this)"></div>
+      <div class="cb-wrap"><input type="checkbox" data-id="act-skhosi" onchange="toggleAction(this)"></div>
       <div class="action-num">5</div>
       <div>
         <div class="action-priority priority-soon">This month</div>
-        <div class="action-title">Find out the Skhosi loan balance</div>
-        <div class="action-desc">Ask whoever manages that loan for a statement or running total. You're paying R2,000/month into something with no known end date — that's R24,000 a year. Once you know the balance, you can plan whether to maintain, accelerate, or negotiate a payoff date. Don't let it run indefinitely.</div>
-        <div class="action-impact">Impact: clarity lets you redirect R2,000/month to FNB once it's settled.</div>
+        <div class="action-title">Find out the Skhosi loan outstanding balance</div>
+        <div class="action-desc">R2,000/month with no known end date is R24,000 a year disappearing. Get the balance in writing — once it's done, that R2,000 goes straight to FNB and accelerates everything.</div>
+        <div class="action-impact">Impact: once Skhosi is settled, FNB paydown can finish months earlier.</div>
       </div>
     </li>
-
     <li class="action-item" data-id="act-enquiries">
-      <div class="cb-wrap" style="padding-top:6px"><input type="checkbox" data-id="act-enquiries" onchange="toggle(this)"></div>
+      <div class="cb-wrap"><input type="checkbox" data-id="act-enquiries" onchange="toggleAction(this)"></div>
       <div class="action-num">6</div>
       <div>
-        <div class="action-priority priority-later">Once FNB is under control</div>
-        <div class="action-title">Stop applying for credit until debt review is cleared</div>
-        <div class="action-desc">First Rand and Nedbank both checked your profile in 2025. Every hard enquiry chips away at your score and signals financial desperation to lenders. Pause all credit applications until the debt review flag is gone and your FNB utilisation is below 50%.</div>
-        <div class="action-impact">Impact: protects the score improvements you'll be building over the next 6 months.</div>
+        <div class="action-priority priority-later">Until debt review is cleared</div>
+        <div class="action-title">Stop applying for new credit</div>
+        <div class="action-desc">First Rand and Nedbank already checked your profile in 2025. Every new enquiry signals financial pressure. Pause all credit applications until the debt review flag is removed and FNB is below 50%.</div>
+        <div class="action-impact">Impact: protects the score gains you'll be building all year.</div>
       </div>
     </li>
-
     <li class="action-item" data-id="act-experian">
-      <div class="cb-wrap" style="padding-top:6px"><input type="checkbox" data-id="act-experian" onchange="toggle(this)"></div>
+      <div class="cb-wrap"><input type="checkbox" data-id="act-experian" onchange="toggleAction(this)"></div>
       <div class="action-num">7</div>
       <div>
-        <div class="action-priority priority-later">Ongoing</div>
-        <div class="action-title">Pull a fresh Experian report every 3 months</div>
-        <div class="action-desc">It's free at up.experian.co.za. Check that the Vodacom arrear clears, that the debt review flag comes off after you get your clearance certificate, and that nothing unexpected appears. Don't wait for a lender to tell you something is wrong — catch it yourself first.</div>
+        <div class="action-priority priority-later">Every 3 months</div>
+        <div class="action-title">Pull a fresh Experian report</div>
+        <div class="action-desc">Free at up.experian.co.za. Verify the Vodacom arrear clears, the debt review flag comes off after the clearance certificate, and nothing unexpected appears.</div>
         <div class="action-impact">Impact: keeps you in control of your own financial story.</div>
       </div>
     </li>
-
   </ul>
 </div>
 
 <div class="footer">
-  This plan is based on the budget and credit report provided on 14 May 2026. It is a personal financial guide, not professional financial advice. For debt review matters, engage a registered debt counsellor or contact the National Credit Regulator on 0860 627 627.
+  Plan based on WOOD SA budget and Experian credit report, May 2026. This is a personal financial guide, not professional financial advice. For debt review matters contact your registered debt counsellor or the National Credit Regulator on 0860 627 627.
 </div>
 
 <script>
-  const STORE_KEY = 'skhosana_plan_may2026';
+const STORE_KEY = 'skhosana_plan_2026';
 
-  function getState() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; }
-  }
+// ── Monthly data from budget ──────────────────────────────────────────
+const MONTHS = [
+  {
+    id: 'may', label: 'May', income: 20516,
+    expenses: [
+      { id:'rent',       name:'Rent',                    type:'essential',     amount:2000 },
+      { id:'elec',       name:'Electricity',             type:'essential',     amount:600  },
+      { id:'gmm',        name:'GMM (Municipal)',          type:'essential',     amount:2500 },
+      { id:'funeral',    name:'Funeral Cover',            type:'essential',     amount:405.85 },
+      { id:'tyre',       name:'Tyre & Dent',              type:'essential',     amount:149  },
+      { id:'groceries',  name:'Groceries',                type:'essential',     amount:3845, editable:true },
+      { id:'worktrans',  name:'Work Transport (fuel)',     type:'essential',     amount:500  },
+      { id:'hometrans',  name:'Home Transport (fuel)',     type:'essential',     amount:1000 },
+      { id:'school',     name:'Ntando School (TP Straten)',type:'essential',    amount:1600 },
+      { id:'extracurr',  name:'Ntando Extra-Curricular',  type:'essential',     amount:200  },
+      { id:'aftercare',  name:'Ntando Food/Aftercare',    type:'essential',     amount:800  },
+      { id:'vodacom',    name:'Vodacom (double — clears arrear)', type:'debt',  amount:702, note:'danger:↑ Double payment to clear arrear this month' },
+      { id:'fnbcc',      name:'FNB Credit Card (min + extra)', type:'debt',     amount:543, note:'danger:Pay min + all surplus to bring balance down' },
+      { id:'skhosi',     name:'Skhosi Loan',              type:'debt',          amount:2000, note:'warn:Get outstanding balance in writing' },
+      { id:'baby',       name:'Baby (Newborn Maintenance)',type:'essential',    amount:1500 },
+      { id:'skhaftin',   name:'Friday Skhaftin (team lunch)', type:'discretionary', amount:300 },
+      { id:'stash',      name:'New Stash (savings)',       type:'savings',       amount:500, note:'ok:Pay yourself first — move before anything else' },
+    ],
+    notes: 'Strong month — R1,882 surplus after all expenses. Put R500 to stash, everything else to FNB. Also pay R702 Vodacom to clear arrear.',
+    surplusNote: null,
+    deficitNote: null,
+  },
+  {
+    id: 'jun', label: 'Jun', income: 19923,
+    expenses: [
+      { id:'rent',       name:'Rent',                    type:'essential',     amount:2000 },
+      { id:'elec',       name:'Electricity',             type:'essential',     amount:600  },
+      { id:'gmm',        name:'GMM (Municipal)',          type:'essential',     amount:2500 },
+      { id:'funeral',    name:'Funeral Cover',            type:'essential',     amount:405.85 },
+      { id:'tyre',       name:'Tyre & Dent',              type:'essential',     amount:149  },
+      { id:'groceries',  name:'Groceries',                type:'essential',     amount:3845, editable:true },
+      { id:'worktrans',  name:'Work Transport (fuel)',     type:'essential',     amount:500  },
+      { id:'hometrans',  name:'Home Transport (fuel)',     type:'essential',     amount:1000 },
+      { id:'school',     name:'Ntando School (TP Straten)',type:'essential',    amount:1600 },
+      { id:'extracurr',  name:'Ntando Extra-Curricular',  type:'essential',     amount:200  },
+      { id:'aftercare',  name:'Ntando Food/Aftercare',    type:'essential',     amount:800  },
+      { id:'vodacom',    name:'Vodacom',                  type:'debt',          amount:351  },
+      { id:'fnbcc',      name:'FNB Credit Card',          type:'debt',          amount:543  },
+      { id:'skhosi',     name:'Skhosi Loan',              type:'debt',          amount:2000 },
+      { id:'baby',       name:'Baby (Newborn Maintenance)',type:'essential',    amount:1500 },
+      { id:'skhaftin',   name:'Friday Skhaftin',          type:'discretionary', amount:400  },
+      { id:'stash',      name:'New Stash (savings)',       type:'savings',       amount:500, note:'ok:Still stash even in a tight month — dip into May stash if needed' },
+    ],
+    notes: 'Deficit month — expenses (R20,131) exceed income (R19,923) by R208. Use the stash buffer from May. No extra FNB payment this month.',
+    deficitNote: 'Deficit of R208 — use your May stash buffer. No extra FNB payment this month.',
+  },
+  {
+    id: 'jul', label: 'Jul', income: 20195,
+    expenses: [
+      { id:'rent',       name:'Rent',                    type:'essential',     amount:2000 },
+      { id:'elec',       name:'Electricity',             type:'essential',     amount:600  },
+      { id:'gmm',        name:'GMM (Municipal)',          type:'essential',     amount:2500 },
+      { id:'funeral',    name:'Funeral Cover',            type:'essential',     amount:405.85 },
+      { id:'tyre',       name:'Tyre & Dent',              type:'essential',     amount:149  },
+      { id:'groceries',  name:'Groceries',                type:'essential',     amount:3845, editable:true },
+      { id:'worktrans',  name:'Work Transport (fuel)',     type:'essential',     amount:500  },
+      { id:'hometrans',  name:'Home Transport (fuel)',     type:'essential',     amount:1000 },
+      { id:'school',     name:'Ntando School (TP Straten)',type:'essential',    amount:1600 },
+      { id:'extracurr',  name:'Ntando Extra-Curricular',  type:'essential',     amount:200  },
+      { id:'aftercare',  name:'Ntando Food/Aftercare',    type:'essential',     amount:800  },
+      { id:'vodacom',    name:'Vodacom',                  type:'debt',          amount:351  },
+      { id:'fnbcc',      name:'FNB Credit Card',          type:'debt',          amount:543  },
+      { id:'skhosi',     name:'Skhosi Loan',              type:'debt',          amount:2000 },
+      { id:'baby',       name:'Baby (Newborn Maintenance)',type:'essential',    amount:1500 },
+      { id:'skhaftin',   name:'Friday Skhaftin',          type:'discretionary', amount:500  },
+      { id:'stash',      name:'New Stash (savings)',       type:'savings',       amount:500, note:'ok:Good month — stash and put extra to FNB' },
+    ],
+    notes: 'Surplus month — R263 left after expenses. Stash R500, put remainder to FNB. July skhaftin is R500 — consider trimming to R400 to free up extra.',
+    surplusNote: 'Surplus of R263 — small but positive. Stash the R500, add what remains to FNB.',
+  },
+  {
+    id: 'aug', label: 'Aug', income: 19570,
+    expenses: [
+      { id:'rent',       name:'Rent',                    type:'essential',     amount:2000 },
+      { id:'elec',       name:'Electricity',             type:'essential',     amount:600  },
+      { id:'gmm',        name:'GMM (Municipal)',          type:'essential',     amount:2500 },
+      { id:'funeral',    name:'Funeral Cover',            type:'essential',     amount:405.85 },
+      { id:'tyre',       name:'Tyre & Dent',              type:'essential',     amount:149  },
+      { id:'groceries',  name:'Groceries',                type:'essential',     amount:3845, editable:true },
+      { id:'worktrans',  name:'Work Transport (fuel)',     type:'essential',     amount:500  },
+      { id:'hometrans',  name:'Home Transport (fuel)',     type:'essential',     amount:1000 },
+      { id:'school',     name:'Ntando School (TP Straten)',type:'essential',    amount:1600 },
+      { id:'extracurr',  name:'Ntando Extra-Curricular',  type:'essential',     amount:200  },
+      { id:'aftercare',  name:'Ntando Food/Aftercare',    type:'essential',     amount:800  },
+      { id:'vodacom',    name:'Vodacom',                  type:'debt',          amount:351  },
+      { id:'fnbcc',      name:'FNB Credit Card',          type:'debt',          amount:543  },
+      { id:'skhosi',     name:'Skhosi Loan',              type:'debt',          amount:2000 },
+      { id:'baby',       name:'Baby (Newborn Maintenance)',type:'essential',    amount:1500 },
+      { id:'skhaftin',   name:'Friday Skhaftin',          type:'discretionary', amount:400  },
+      { id:'stash',      name:'New Stash (savings)',       type:'savings',       amount:500, note:'warn:Deficit month — draw from stash, skip extra FNB payment' },
+    ],
+    notes: 'Deficit month — R261 short. Draw from stash. No extra FNB payment — just minimum.',
+    deficitNote: 'Deficit of R261 — draw from your stash. Minimum FNB payment only.',
+  },
+  {
+    id: 'sep', label: 'Sep', income: 19570,
+    expenses: [
+      { id:'rent',       name:'Rent',                    type:'essential',     amount:2000 },
+      { id:'elec',       name:'Electricity',             type:'essential',     amount:600  },
+      { id:'gmm',        name:'GMM (Municipal)',          type:'essential',     amount:2500 },
+      { id:'funeral',    name:'Funeral Cover',            type:'essential',     amount:405.85 },
+      { id:'tyre',       name:'Tyre & Dent',              type:'essential',     amount:149  },
+      { id:'groceries',  name:'Groceries',                type:'essential',     amount:3845, editable:true },
+      { id:'worktrans',  name:'Work Transport (fuel)',     type:'essential',     amount:500  },
+      { id:'hometrans',  name:'Home Transport (fuel)',     type:'essential',     amount:1000 },
+      { id:'school',     name:'Ntando School (TP Straten)',type:'essential',    amount:1600 },
+      { id:'extracurr',  name:'Ntando Extra-Curricular',  type:'essential',     amount:200  },
+      { id:'aftercare',  name:'Ntando Food/Aftercare',    type:'essential',     amount:800  },
+      { id:'vodacom',    name:'Vodacom',                  type:'debt',          amount:351  },
+      { id:'fnbcc',      name:'FNB Credit Card',          type:'debt',          amount:543  },
+      { id:'skhosi',     name:'Skhosi Loan',              type:'debt',          amount:2000 },
+      { id:'baby',       name:'Baby (Newborn Maintenance)',type:'essential',    amount:1500 },
+      { id:'skhaftin',   name:'Friday Skhaftin',          type:'discretionary', amount:400  },
+      { id:'stash',      name:'New Stash (savings)',       type:'savings',       amount:500, note:'warn:Deficit month — draw from stash' },
+    ],
+    notes: 'Deficit month — same as August, R261 short. Stash buffer covers it. Minimum FNB payment only.',
+    deficitNote: 'Deficit of R261 — draw from your stash. Minimum FNB payment only.',
+  },
+  {
+    id: 'oct', label: 'Oct', income: 19570,
+    expenses: [
+      { id:'rent',       name:'Rent',                    type:'essential',     amount:2000 },
+      { id:'elec',       name:'Electricity',             type:'essential',     amount:600  },
+      { id:'gmm',        name:'GMM (Municipal)',          type:'essential',     amount:2500 },
+      { id:'funeral',    name:'Funeral Cover',            type:'essential',     amount:405.85 },
+      { id:'tyre',       name:'Tyre & Dent',              type:'essential',     amount:149  },
+      { id:'groceries',  name:'Groceries',                type:'essential',     amount:3845, editable:true },
+      { id:'worktrans',  name:'Work Transport (fuel)',     type:'essential',     amount:500  },
+      { id:'hometrans',  name:'Home Transport (fuel)',     type:'essential',     amount:1000 },
+      { id:'school',     name:'Ntando School (TP Straten)',type:'essential',    amount:1500, note:'ok:School fees drop R100 from October' },
+      { id:'extracurr',  name:'Ntando Extra-Curricular',  type:'essential',     amount:200  },
+      { id:'aftercare',  name:'Ntando Food/Aftercare',    type:'essential',     amount:800  },
+      { id:'vodacom',    name:'Vodacom',                  type:'debt',          amount:351  },
+      { id:'fnbcc',      name:'FNB Credit Card',          type:'debt',          amount:543  },
+      { id:'skhosi',     name:'Skhosi Loan',              type:'debt',          amount:2000 },
+      { id:'baby',       name:'Baby (Newborn Maintenance)',type:'essential',    amount:1500 },
+      { id:'skhaftin',   name:'Friday Skhaftin',          type:'discretionary', amount:500  },
+      { id:'stash',      name:'New Stash (savings)',       type:'savings',       amount:500, note:'warn:Still slightly negative — use stash' },
+    ],
+    notes: 'Deficit month — R561 short (skhaftin is R500 this month). Draw from stash. School fees drop R100 from this month.',
+    deficitNote: 'Deficit of R561 — draw from stash. Consider trimming skhaftin from R500 to R300 to reduce the gap.',
+  },
+  {
+    id: 'nov', label: 'Nov', income: 19570,
+    expenses: [
+      { id:'rent',       name:'Rent',                    type:'essential',     amount:2000 },
+      { id:'elec',       name:'Electricity',             type:'essential',     amount:600  },
+      { id:'gmm',        name:'GMM (Municipal)',          type:'essential',     amount:2500 },
+      { id:'funeral',    name:'Funeral Cover',            type:'essential',     amount:405.85 },
+      { id:'tyre',       name:'Tyre & Dent',              type:'essential',     amount:149  },
+      { id:'groceries',  name:'Groceries',                type:'essential',     amount:3845, editable:true },
+      { id:'worktrans',  name:'Work Transport (fuel)',     type:'essential',     amount:500  },
+      { id:'hometrans',  name:'Home Transport (fuel)',     type:'essential',     amount:1000 },
+      { id:'school',     name:'Ntando School',            type:'essential',     amount:1500 },
+      { id:'extracurr',  name:'Ntando Extra-Curricular',  type:'essential',     amount:200  },
+      { id:'aftercare',  name:'Ntando Food/Aftercare',    type:'essential',     amount:800  },
+      { id:'vodacom',    name:'Vodacom',                  type:'debt',          amount:351  },
+      { id:'fnbcc',      name:'FNB Credit Card',          type:'debt',          amount:543  },
+      { id:'skhosi',     name:'Skhosi Loan',              type:'debt',          amount:2000 },
+      { id:'baby',       name:'Baby (Newborn Maintenance)',type:'essential',    amount:1500 },
+      { id:'skhaftin',   name:'Friday Skhaftin',          type:'discretionary', amount:300  },
+      { id:'stash',      name:'New Stash (savings)',       type:'savings',       amount:500, note:'ok:Best surplus month — push hard on FNB' },
+    ],
+    notes: 'Best surplus month — R1,639 left. Stash R500, blast R1,139+ extra at FNB. This month does the heavy lifting on the paydown.',
+    surplusNote: 'Surplus of R1,639 — best month of the year. Stash R500, put R1,139 to FNB on top of the minimum.',
+  },
+  {
+    id: 'dec', label: 'Dec', income: 19570,
+    expenses: [
+      { id:'rent',       name:'Rent',                    type:'essential',     amount:2000 },
+      { id:'elec',       name:'Electricity',             type:'essential',     amount:600  },
+      { id:'gmm',        name:'GMM (Municipal)',          type:'essential',     amount:2500 },
+      { id:'funeral',    name:'Funeral Cover',            type:'essential',     amount:405.85 },
+      { id:'tyre',       name:'Tyre & Dent',              type:'essential',     amount:149  },
+      { id:'groceries',  name:'Groceries',                type:'essential',     amount:3845, editable:true },
+      { id:'worktrans',  name:'Work Transport (fuel)',     type:'essential',     amount:500  },
+      { id:'hometrans',  name:'Home Transport (fuel)',     type:'essential',     amount:1000 },
+      { id:'school',     name:'Ntando School',            type:'essential',     amount:1500 },
+      { id:'extracurr',  name:'Ntando Extra-Curricular',  type:'essential',     amount:200  },
+      { id:'aftercare',  name:'Ntando Food/Aftercare',    type:'essential',     amount:800  },
+      { id:'vodacom',    name:'Vodacom',                  type:'debt',          amount:351  },
+      { id:'fnbcc',      name:'FNB Credit Card',          type:'debt',          amount:543  },
+      { id:'skhosi',     name:'Skhosi Loan',              type:'debt',          amount:2000 },
+      { id:'baby',       name:'Baby (Newborn Maintenance)',type:'essential',    amount:1500 },
+      { id:'skhaftin',   name:'Friday Skhaftin',          type:'discretionary', amount:400  },
+      { id:'stash',      name:'New Stash (savings)',       type:'savings',       amount:500, note:'ok:End of year — FNB target should be reached' },
+    ],
+    notes: 'Final month of the plan — FNB card should be at or below R3,000. Surplus of R1,539. Review your Experian report this month.',
+    surplusNote: 'Surplus of R1,539 — FNB target month. Verify balance is at or below R3,000. Pull a fresh Experian report.',
+  },
+];
 
-  function saveState(state) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
-  }
+// ── State ─────────────────────────────────────────────────────────────
+function getState() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } }
+function saveState(s) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch {} }
 
-  function updateProgress() {
-    const all = document.querySelectorAll('input[type="checkbox"]');
-    const done = document.querySelectorAll('input[type="checkbox"]:checked');
-    const total = all.length;
-    const count = done.length;
-    const pct = total ? Math.round((count / total) * 100) : 0;
-    document.getElementById('done-count').textContent = count;
-    document.getElementById('total-count').textContent = total;
-    document.getElementById('prog-bar').style.width = pct + '%';
-  }
+function stateKey(monthId, expId) { return monthId + '_' + expId; }
+function grocKey(monthId) { return monthId + '_groc_actual'; }
+function actionKey(id) { return 'action_' + id; }
 
-  function saveGrocery(val) {
-    const n = parseFloat(val);
-    const state = getState();
-    state['grocery-actual'] = isNaN(n) ? null : n;
-    saveState(state);
-    updateGroceryDiff(n);
-  }
+// ── Render ────────────────────────────────────────────────────────────
+function totalExpenses(month) { return month.expenses.reduce((s,e) => s + e.amount, 0); }
+function surplus(month) { return month.income - totalExpenses(month); }
 
-  function updateGroceryDiff(val) {
-    const el = document.getElementById('grocery-diff');
-    if (!el) return;
-    const n = parseFloat(val);
-    if (isNaN(n) || val === '' || val === null) { el.textContent = ''; return; }
-    const saved = 3845 - n;
-    if (saved > 0) {
-      el.style.color = 'var(--green)';
-      el.textContent = 'R' + saved.toFixed(0) + ' saved vs max';
-    } else if (saved < 0) {
-      el.style.color = 'var(--red)';
-      el.textContent = 'R' + Math.abs(saved).toFixed(0) + ' over max!';
-    } else {
-      el.style.color = 'var(--muted)';
-      el.textContent = 'At max budget';
+function pillClass(type) {
+  return { essential:'pill-essential', debt:'pill-debt', savings:'pill-savings', discretionary:'pill-discretionary' }[type] || 'pill-essential';
+}
+
+function buildYearGrid() {
+  const grid = document.getElementById('year-grid');
+  MONTHS.forEach(m => {
+    const s = surplus(m);
+    const cls = s < 0 ? 'deficit-card' : 'surplus-card';
+    const scls = s < 0 ? 'neg' : 'pos';
+    const card = document.createElement('div');
+    card.className = 'year-card ' + cls;
+    card.innerHTML = `
+      <div class="yc-month">${m.label} 2026</div>
+      <div class="yc-income">R${m.income.toLocaleString()}</div>
+      <div class="yc-surplus ${scls}">${s >= 0 ? '+' : ''}R${s.toFixed(0)} ${s < 0 ? '⚠ deficit' : 'surplus'}</div>`;
+    card.onclick = () => switchMonth(m.id);
+    grid.appendChild(card);
+  });
+}
+
+function buildTabs() {
+  const tabs = document.getElementById('month-tabs');
+  MONTHS.forEach(m => {
+    const s = surplus(m);
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (s < 0 ? ' deficit' : '');
+    btn.id = 'tab-' + m.id;
+    btn.innerHTML = m.label + `<span class="dot ${s < 0 ? 'dot-warn' : 'dot-ok'}"></span>`;
+    btn.onclick = () => switchMonth(m.id);
+    tabs.appendChild(btn);
+  });
+}
+
+function buildPanels() {
+  const container = document.getElementById('month-panels');
+  const state = getState();
+
+  MONTHS.forEach(m => {
+    const s = surplus(m);
+    const total = totalExpenses(m);
+    const surplusClass = s < 0 ? 'danger' : s < 500 ? 'warn' : 'ok';
+
+    // notice
+    let notice = '';
+    if (m.deficitNote) notice = `<div class="deficit-notice"><strong>⚠ Deficit month:</strong> ${m.deficitNote}</div>`;
+    else if (m.surplusNote) notice = `<div class="surplus-notice"><strong>✓ Surplus month:</strong> ${m.surplusNote}</div>`;
+
+    // progress for this month
+    const total_items = m.expenses.length;
+    const done_items = m.expenses.filter(e => state[stateKey(m.id, e.id)]).length;
+    const pct = total_items ? Math.round(done_items / total_items * 100) : 0;
+
+    // table rows
+    let rows = '';
+    m.expenses.forEach(e => {
+      const checked = state[stateKey(m.id, e.id)] ? 'checked' : '';
+      const paidCls = checked ? 'paid' : '';
+      let noteHtml = '';
+      if (e.note) {
+        const [cls, txt] = e.note.split(':');
+        noteHtml = `<div class="flag ${cls === 'danger' ? 'danger' : cls === 'ok' ? 'ok' : ''}">${txt}</div>`;
+      }
+      let amountCell = '';
+      if (e.editable) {
+        const saved = state[grocKey(m.id)];
+        const savedVal = saved !== undefined && saved !== null ? saved : '';
+        const diff = savedVal !== '' ? (() => {
+          const d = e.amount - parseFloat(savedVal);
+          return d > 0 ? `<div style="font-size:10px;color:var(--green)">R${d.toFixed(0)} saved</div>`
+                       : d < 0 ? `<div style="font-size:10px;color:var(--red)">R${Math.abs(d).toFixed(0)} over!</div>` : '';
+        })() : '';
+        amountCell = `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+          <span style="font-size:10px;color:var(--muted);text-decoration:line-through">R${e.amount.toLocaleString()} max</span>
+          <div style="display:flex;align-items:center;gap:3px;"><span style="font-size:11px;color:var(--muted)">R</span>
+            <input class="groc-input" type="number" min="0" max="${e.amount}" placeholder="actual"
+              value="${savedVal}" onchange="saveGrocery('${m.id}', this.value)" onfocus="this.select()">
+          </div>
+          <div id="gdiff-${m.id}">${diff}</div></div>`;
+      } else {
+        amountCell = `R${e.amount.toLocaleString()}`;
+      }
+      rows += `<tr class="${paidCls}" data-month="${m.id}" data-exp="${e.id}">
+        <td class="cb-wrap"><input type="checkbox" ${checked} onchange="toggleExp('${m.id}','${e.id}',this)"></td>
+        <td>${e.name}</td>
+        <td><span class="cat-pill ${pillClass(e.type)}">${e.type}</span></td>
+        <td class="right">${amountCell}</td>
+        <td>${noteHtml}</td>
+      </tr>`;
+    });
+
+    const panel = document.createElement('div');
+    panel.className = 'month-panel';
+    panel.id = 'panel-' + m.id;
+    panel.innerHTML = `
+      <div class="section">
+        <h2>${m.label} 2026 — monthly overview</h2>
+        <div class="summary-grid">
+          <div class="metric"><div class="metric-label">Take-home</div><div class="metric-val ok">R${m.income.toLocaleString()}</div><div class="metric-note">Nett this month</div></div>
+          <div class="metric"><div class="metric-label">Total budgeted</div><div class="metric-val warn">R${total.toLocaleString()}</div><div class="metric-note">All planned expenses</div></div>
+          <div class="metric"><div class="metric-label">${s >= 0 ? 'Surplus' : 'Deficit'}</div><div class="metric-val ${surplusClass}">${s >= 0 ? '+' : ''}R${Math.abs(s).toFixed(0)}</div><div class="metric-note">${s < 0 ? 'Use stash buffer' : 'Extra to FNB after stash'}</div></div>
+        </div>
+        ${notice}
+        <p style="color:var(--muted);font-size:12px;margin-bottom:1rem;border-left:2px solid var(--border);padding-left:8px;">${m.notes}</p>
+      </div>
+      <div class="section">
+        <h2>${m.label} payments progress</h2>
+        <div class="progress-summary">
+          <div class="progress-label">Tick each payment as you make it</div>
+          <div class="progress-count" id="count-${m.id}">${done_items} / ${total_items} paid</div>
+          <button class="reset-btn" onclick="resetMonth('${m.id}')">Reset ${m.label}</button>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-${m.id}" style="width:${pct}%"></div></div>
+        <table>
+          <thead><tr><th>Paid</th><th>Item</th><th>Type</th><th class="right">Amount</th><th>Notes</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    container.appendChild(panel);
+  });
+}
+
+function switchMonth(id) {
+  document.querySelectorAll('.month-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  const tab = document.getElementById('tab-' + id);
+  if (panel) panel.classList.add('active');
+  if (tab) tab.classList.add('active');
+  panel && panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleExp(monthId, expId, cb) {
+  const state = getState();
+  state[stateKey(monthId, expId)] = cb.checked;
+  saveState(state);
+  const row = cb.closest('tr');
+  if (row) { cb.checked ? row.classList.add('paid') : row.classList.remove('paid'); }
+  updateMonthProgress(monthId);
+}
+
+function toggleAction(cb) {
+  const id = cb.dataset.id;
+  const state = getState();
+  state[actionKey(id)] = cb.checked;
+  saveState(state);
+  const item = cb.closest('.action-item');
+  if (item) { cb.checked ? item.classList.add('done') : item.classList.remove('done'); }
+}
+
+function saveGrocery(monthId, val) {
+  const state = getState();
+  const n = parseFloat(val);
+  state[grocKey(monthId)] = isNaN(n) ? null : n;
+  saveState(state);
+  const month = MONTHS.find(m => m.id === monthId);
+  const max = month ? month.expenses.find(e => e.editable).amount : 3845;
+  const el = document.getElementById('gdiff-' + monthId);
+  if (!el) return;
+  if (isNaN(n) || val === '') { el.innerHTML = ''; return; }
+  const d = max - n;
+  el.innerHTML = d > 0 ? `<div style="font-size:10px;color:var(--green)">R${d.toFixed(0)} saved</div>`
+                       : d < 0 ? `<div style="font-size:10px;color:var(--red)">R${Math.abs(d).toFixed(0)} over!</div>` : '';
+}
+
+function updateMonthProgress(monthId) {
+  const month = MONTHS.find(m => m.id === monthId);
+  if (!month) return;
+  const state = getState();
+  const total = month.expenses.length;
+  const done = month.expenses.filter(e => state[stateKey(monthId, e.id)]).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const bar = document.getElementById('bar-' + monthId);
+  const count = document.getElementById('count-' + monthId);
+  if (bar) bar.style.width = pct + '%';
+  if (count) count.textContent = done + ' / ' + total + ' paid';
+  // update tab dot
+  const tab = document.getElementById('tab-' + monthId);
+  if (tab) {
+    const dot = tab.querySelector('.dot');
+    if (dot) {
+      dot.className = 'dot ' + (done === total ? 'dot-ok' : done > 0 ? 'dot-partial' : (surplus(month) < 0 ? 'dot-warn' : 'dot-ok'));
     }
   }
+}
 
-  function toggle(cb) {
-    const id = cb.dataset.id;
-    const checked = cb.checked;
-    const state = getState();
-    state[id] = checked;
-    saveState(state);
-
-    // Style the parent row or action item
-    const row = cb.closest('tr') || cb.closest('.action-item');
-    if (row) {
-      if (checked) row.classList.add(row.tagName === 'TR' ? 'paid' : 'done');
-      else row.classList.remove('paid', 'done');
-    }
-    updateProgress();
-  }
-
-  function resetAll() {
-    if (!confirm('Reset all ticks? This cannot be undone.')) return;
-    saveState({});
-    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+function resetMonth(monthId) {
+  if (!confirm('Reset all ticks for ' + monthId.charAt(0).toUpperCase() + monthId.slice(1) + '?')) return;
+  const state = getState();
+  const month = MONTHS.find(m => m.id === monthId);
+  if (!month) return;
+  month.expenses.forEach(e => { delete state[stateKey(monthId, e.id)]; });
+  delete state[grocKey(monthId)];
+  saveState(state);
+  // uncheck all
+  const panel = document.getElementById('panel-' + monthId);
+  if (panel) {
+    panel.querySelectorAll('input[type="checkbox"]').forEach(cb => {
       cb.checked = false;
-      const row = cb.closest('tr') || cb.closest('.action-item');
-      if (row) row.classList.remove('paid', 'done');
+      const row = cb.closest('tr');
+      if (row) row.classList.remove('paid');
     });
-    const ginp = document.getElementById('grocery-actual');
+    const ginp = panel.querySelector('.groc-input');
     if (ginp) ginp.value = '';
-    const gdiff = document.getElementById('grocery-diff');
-    if (gdiff) gdiff.textContent = '';
-    updateProgress();
+    const gdiff = document.getElementById('gdiff-' + monthId);
+    if (gdiff) gdiff.innerHTML = '';
   }
+  updateMonthProgress(monthId);
+}
 
-  // Restore state on load
-  (function init() {
-    const state = getState();
-    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-      const id = cb.dataset.id;
-      if (state[id]) {
-        cb.checked = true;
-        const row = cb.closest('tr') || cb.closest('.action-item');
-        if (row) row.classList.add(row.tagName === 'TR' ? 'paid' : 'done');
-      }
-    });
-    // Restore grocery actual
-    if (state['grocery-actual'] !== undefined && state['grocery-actual'] !== null) {
-      const inp = document.getElementById('grocery-actual');
-      if (inp) {
-        inp.value = state['grocery-actual'];
-        updateGroceryDiff(state['grocery-actual']);
-      }
+// ── Init ──────────────────────────────────────────────────────────────
+(function init() {
+  buildYearGrid();
+  buildTabs();
+  buildPanels();
+
+  const state = getState();
+
+  // Restore action checkboxes
+  document.querySelectorAll('.action-item input[type="checkbox"]').forEach(cb => {
+    const id = cb.dataset.id;
+    if (state[actionKey(id)]) {
+      cb.checked = true;
+      const item = cb.closest('.action-item');
+      if (item) item.classList.add('done');
     }
-    updateProgress();
-  })();
+  });
+
+  // Open current month (May) by default
+  switchMonth('may');
+})();
 </script>
 
 </body>
